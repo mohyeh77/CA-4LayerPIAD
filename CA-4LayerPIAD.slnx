@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/PIAD/">
+    <Project Path="Domain/Domain.csproj" />
+  </Folder>
+  <Folder Name="/PIAD/Notes/">
+    <File Path="GenerticRepository.cs" />
+    <File Path="Links.txt" />
+    <File Path="UserEntity.txt" />
+  </Folder>
+</Solution>

@@ -1,0 +1,130 @@
+public class Customer : BaseEntity, IAggregateRoot
+{
+    public string FullName { get; private set; }
+    public string Email { get; private set; } // رابط مع الـ User Identity
+    public Address ShippingAddress { get; private set; } // Value Object
+    public decimal LoyaltyPoints { get; private set; }
+    public bool IsVip { get; private set; }
+
+    // Constructor لضمان سلامة البيانات عند الولادة
+    public Customer(string fullName, string email, Address shippingAddress)
+    {
+        if (string.IsNullOrWhiteSpace(fullName)) throw new DomainException("Name is required");
+        FullName = fullName;
+        Email = email;
+        ShippingAddress = shippingAddress;
+        LoyaltyPoints = 0;
+        IsVip = false;
+    }
+
+    // منطق عمل: إضافة نقاط ولاء
+    public void AddPoints(decimal amountSpent)
+    {
+        var points = amountSpent * 0.1m; // 10% من المشتريات نقاط
+        LoyaltyPoints += points;
+        
+        if (LoyaltyPoints > 1000) IsVip = true; [1]
+    }
+
+    public void UpdateAddress(Address newAddress)
+    {
+        ShippingAddress = newAddress ?? throw new DomainException("Address cannot be null"); [2]
+    }
+}
+
+
+
+
+
+
+
+
+public class User : BaseEntity, IAggregateRoot
+{
+    public string FullName { get; private set; }
+    public string Email { get; private set; }
+    public bool IsVip { get; private set; }
+    public decimal TotalSpent { get; private set; }
+
+    // Constructor داخلي لضمان استخدام الـ Builder أو المصنع
+    public User(string fullName, string email)
+    {
+        if (string.IsNullOrWhiteSpace(fullName)) throw new ArgumentException("Name is required");
+        FullName = fullName;
+        Email = email;
+        IsVip = false;
+        TotalSpent = 0;
+    }
+
+    // منطق العمل: الترقية لـ VIP يتم داخل الـ Entity نفسه [4]
+    public void AddPurchaseAmount(decimal amount)
+    {
+        if (amount <= 0) return;
+        TotalSpent += amount;
+        CheckUpgradeStatus();
+    }
+
+    private void CheckUpgradeStatus()
+    {
+        // قاعدة عمل: إذا صرف أكثر من 10,000 يصبح VIP [5]
+        if (TotalSpent >= 10000 && !IsVip)
+        {
+            IsVip = true;
+            // إطلاق حدث دومين (Domain Event) لإبلاغ النظام [6, 7]
+            // AddDomainEvent(new UserUpgradedToVipEvent(this.Id));
+        }
+    }
+}
+
+public record OrderCreatedDomainEvent(Guid OrderId, Guid CustomerId) : IDomainEvent
+{
+    public Guid Id => Guid.NewGuid();
+    public DateTime OccurredOn => DateTime.UtcNow;
+}
+
+
+
+public class Category : BaseEntity
+{
+    public string Name { get; private set; }
+    public string Description { get; private set; }
+
+    public Category(string name, string description)
+    {
+        if (string.IsNullOrWhiteSpace(name)) 
+            throw new DomainException("Category name cannot be empty"); // استخدام الـ Exception المخصص [10]
+        
+        Name = name;
+        Description = description;
+    }
+
+    public void UpdateDescription(string newDescription)
+    {
+        Description = newDescription;
+    }
+}
+
+
+
+دي فكرة بتاعتي خليته يطبقها ان ابعت الاوبيجكت ورسالته بحيث اقدر
+جوه استخدم اي حاجة من الاوبجيكت
+public class GeneralException : Exception
+{
+    public Type RelatedType { get; }
+
+    public GeneralException(Type type, string message) 
+        : base(FormatMessage(type, message))
+    {
+        RelatedType = type;
+    }
+
+    private static string FormatMessage(Type type, string message)
+    {
+        // يمكنك هنا الوصول لأي معلومات تخص الـ Type
+        // مثل الاسم، الـ Namespace، أو حتى الـ Properties بتاعته عبر الـ Reflection
+        var typeName = type.Name;
+        var fullNamespace = type.Namespace;
+        
+        return $"[Module: {fullNamespace}.{typeName}] - Message: {message}";
+    }
+}
