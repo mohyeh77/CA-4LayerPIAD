@@ -21,10 +21,10 @@ public class Product: BaseEntity, IAggregateRoot
 
     public int Version => throw new NotImplementedException();
 
-    public ProductCategory Category { get; internal set; }
+    public int CategoryId { get; internal set; }
 
     //2. Constructor has Business Rules)
-    public Product(string name, string description, decimal price, int stockQuantity)
+    public Product(string name, string description, decimal price, int stockQuantity, int categoryId)
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new ProductExeption("اسم المنتج لا يمكن أن يكون فارغاً");
@@ -35,6 +35,7 @@ public class Product: BaseEntity, IAggregateRoot
         Description = description;
         Price = price;
         StockQuantity = stockQuantity;
+        CategoryId = categoryId;
         IsActive = true;
     }
 
