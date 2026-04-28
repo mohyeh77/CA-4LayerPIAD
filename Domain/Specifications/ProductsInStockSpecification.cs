@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using Domain.Aggregates.ProductAggregate;
+
 
 // اشتغل بعد لما عملنا الواجهة بتاعة specification
 // وكمان عملنا كلاس الـ BaseSpecification

@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/PIAD/">
+    <Project Path="Application/Application.csproj" Id="a3d3db8f-0d33-4ac4-aa18-13978cca5054" />
     <Project Path="Domain/Domain.csproj" />
   </Folder>
   <Folder Name="/PIAD/Notes/">
