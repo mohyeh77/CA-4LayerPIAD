@@ -13,7 +13,7 @@ namespace Domain.Services
         public decimal CalculateDiscount(User user, Product product)
         {
             // المنطق يظل محصوراً هنا فقط;
-            if (user.IsVip && product.Category == ProductCategory.Electronics)
+            if (user.IsVip)
                 return product.Price * 0.15m;
 
             return 0; // No discount for non-VIP users or non-electronics products

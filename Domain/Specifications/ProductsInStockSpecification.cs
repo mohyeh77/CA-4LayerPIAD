@@ -11,6 +11,6 @@ public class ProductsInStockSpecification : BaseSpecification<Product>
     public ProductsInStockSpecification()
         : base(p => p.StockQuantity > 0) // قاعدة البحث: الكمية أكبر من صفر
     {
-        AddInclude(p => p.Category); // تضمين بيانات التصنيف
+        AddInclude(p => p.CategoryId); // تضمين بيانات التصنيف
     }
 }

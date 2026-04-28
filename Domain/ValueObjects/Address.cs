@@ -25,6 +25,9 @@ namespace Domain.ValueObjects
 
             if (string.IsNullOrEmpty(zipcode))
                 throw new GeneralException<Address>("ZipCode is required and can't be Empty");
+            this.Street = street;
+            this.City = city;
+            this.ZipCode = zipcode;
         }
     }
 }
