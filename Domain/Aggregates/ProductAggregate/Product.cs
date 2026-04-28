@@ -24,6 +24,19 @@ public class Product: BaseEntity, IAggregateRoot
     public int CategoryId { get; internal set; }
 
     //2. Constructor has Business Rules)
+    public Product (string name, decimal price, int categoryId) // علشان خاطر الrequest  اللي اتطلبت في طبقة الـ Application Features Products Commands CreateProductHandler
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ProductExeption("اسم المنتج لا يمكن أن يكون فارغاً");
+        if (price <= 0)
+            throw new ProductExeption("سعر المنتج يا بيه لازم يكون أكبر من الصفر");
+        Name = name;
+        Description = "Default Description";
+        Price = price;
+        StockQuantity = 0;
+        CategoryId = categoryId;
+        IsActive = true;
+    }
     public Product(string name, string description, decimal price, int stockQuantity, int categoryId)
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -70,5 +83,13 @@ public class Product: BaseEntity, IAggregateRoot
     public void ClearDomainEvents()
     {
         throw new NotImplementedException();
+    }
+    public static Product Create(string name, decimal price, int categoryId)
+    {
+        var product = new Product(name, "Default Description", price, 0, categoryId);
+        // هو أنا لازم أضيف الحدث هنا ولا في الكونستركتور؟
+        product.AddDomainEvent(new ProductCreatedDomainEvent(product.Id, product.Name, product.Price, product.CategoryId));
+        product.RaiseDomainEvent(new ProductCreatedDomainEvent(product.Id, product.Name, product.Price, product.CategoryId));
+        return product;
     }
 }

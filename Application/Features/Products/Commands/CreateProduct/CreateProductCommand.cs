@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Domain.Aggregates.ProductAggregate;
+﻿using Domain.Aggregates.ProductAggregate;
 using MediatR;
 
-namespace Application.Features.Products.Commands;
+namespace Application.Features.Products.Commands.CreateProduct;
 
 public record CreateProductCommand(string Name,
     decimal Price,
