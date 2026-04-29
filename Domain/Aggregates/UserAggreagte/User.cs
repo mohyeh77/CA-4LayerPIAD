@@ -19,20 +19,20 @@ public class User: BaseEntity, IAggregateRoot
     public int Version => throw new NotImplementedException();
 
     // Create a constructor to initialize the User object
-    public User(string fullName, string email)
+    public User(string name, string email)
     {
-        if (string.IsNullOrWhiteSpace(Name)) throw new ArgumentException("Name is required");
-        Name = fullName;
-        Email = email;
-        IsVip = false;
-        TotalSpent = 0;
+        //if (string.IsNullOrWhiteSpace(Name)) throw new ArgumentException("Name is required");
+        this.Name = name;
+        this.Email = email;
+        this.IsVip = false;
+        this.TotalSpent = 0;
     }
     // منطق العمل: الترقية لـ VIP يتم داخل الـ Entity نفسه [4]
     public void AddPurchaseAmount(decimal amount)
     {
         if (amount <= 0) return;
-        TotalSpent += amount;
-        CheckUpgradeStatus();
+        this.TotalSpent += amount;
+        this.CheckUpgradeStatus();
     }
     private void CheckUpgradeStatus()
     {

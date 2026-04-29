@@ -19,13 +19,14 @@ namespace Domain.Aggregates.OrderAggregate
     public class OrderItem: BaseEntity
     {
         // نستخدم الـ ID الخاص بالمنتج وليس كائن المنتج نفسه لفك الارتباط بين الـ Aggregates
-        public Guid ProductId { get; private set; }
+        public int ProductId { get; private set; }
         public string ProductName { get; private set; } = string.Empty;
         public decimal UnitPrice { get; private set; }
         public int Quantity { get; private set; }
 
         // Constructor
-        internal OrderItem(Guid productId, string productName, decimal unitPrice, int quantity)
+        public OrderItem() { } // Parameterless constructor for EF Core
+        internal OrderItem(int productId, string productName, decimal unitPrice, int quantity)
         {
             if (quantity <= 0) throw new ArgumentException("Quantity must be greater than zero.");
             if (unitPrice <= 0) throw new ArgumentException("Unit price must be greater than zero.");

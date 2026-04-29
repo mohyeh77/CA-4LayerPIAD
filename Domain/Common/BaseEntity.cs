@@ -11,7 +11,7 @@ public abstract class BaseEntity
     // 1. Identity
     public int Id { get; private set; }
     // 2. Audit Trail = تتبع الإنشاء
-    public DateTime CreatedAt { get; private set; }
+    public DateOnly CreatedAt { get; private set; }
     public string CreatedBy { get; private set; }
     // 3. تتبعد التعديل
     public DateTime? LastModifiedAt { get; private set; }
@@ -23,7 +23,7 @@ public abstract class BaseEntity
     protected BaseEntity()
     {
         Id = new int();
-        CreatedAt = DateTime.UtcNow;
+        CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow); // عملية تحويل من تاريخ ووقت إلى تاريخ فقط
     }
 
     // methods for Events Managements 

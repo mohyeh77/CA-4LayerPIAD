@@ -25,12 +25,12 @@ public class Customer : BaseEntity, IAggregateRoot
     public decimal TotalSpent { get; set; } = 0;
 
     // Constructor لضمان سلامة البيانات عند الولادة
-    public Customer(string fullName, string email, Address shippingAddress)
+    public Customer(string fullName, string email)
     {
-        if (string.IsNullOrWhiteSpace(fullName)) throw new GeneralException<Customer>("Full name is required");
+        //if (string.IsNullOrWhiteSpace(fullName)) throw new GeneralException<Customer>("Full name is required");
         FullName = fullName;
         Email = email;
-        Address = shippingAddress;
+        //this.Address = shippingAddress;
     }
     // منطق عمل : إضافة نقاط الولاء عند الشراء
     // Business Logic: Add loyalty points when a purchase is made but I think in clean Architecture,

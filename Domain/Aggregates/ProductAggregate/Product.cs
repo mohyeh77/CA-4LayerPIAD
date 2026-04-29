@@ -26,10 +26,10 @@ public class Product: BaseEntity, IAggregateRoot
     //2. Constructor has Business Rules)
     public Product (string name, decimal price, int categoryId) // علشان خاطر الrequest  اللي اتطلبت في طبقة الـ Application Features Products Commands CreateProductHandler
     {
-        if (string.IsNullOrWhiteSpace(name))
-            throw new ProductExeption("اسم المنتج لا يمكن أن يكون فارغاً");
-        if (price <= 0)
-            throw new ProductExeption("سعر المنتج يا بيه لازم يكون أكبر من الصفر");
+        //if (string.IsNullOrWhiteSpace(name))
+        //    throw new ProductExeption("اسم المنتج لا يمكن أن يكون فارغاً");
+        //if (price <= 0)
+        //    throw new ProductExeption("سعر المنتج يا بيه لازم يكون أكبر من الصفر");
         Name = name;
         Description = "Default Description";
         Price = price;
@@ -39,11 +39,11 @@ public class Product: BaseEntity, IAggregateRoot
     }
     public Product(string name, string description, decimal price, int stockQuantity, int categoryId)
     {
-        if (string.IsNullOrWhiteSpace(name))
-            throw new ProductExeption("اسم المنتج لا يمكن أن يكون فارغاً");
+        //if (string.IsNullOrWhiteSpace(name))
+        //    throw new ProductExeption("اسم المنتج لا يمكن أن يكون فارغاً");
 
-        if (price <= 0)
-            throw new ProductExeption("سعر المنتج يا بيه لازم يكون أكبر من الصفر");
+        //if (price <= 0)
+        //    throw new ProductExeption("سعر المنتج يا بيه لازم يكون أكبر من الصفر");
         Name = name;
         Description = description;
         Price = price;

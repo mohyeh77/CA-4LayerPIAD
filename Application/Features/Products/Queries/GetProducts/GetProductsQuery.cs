@@ -15,7 +15,8 @@ public class GetProductsHandler(IProductRepository repository) : IRequestHandler
             productRes.Id,
             productRes.Name,
             productRes.Price,
-            productRes.CategoryId
+            productRes.CategoryId,
+            productRes.CreatedAt
             )).ToList();
     }
 }
