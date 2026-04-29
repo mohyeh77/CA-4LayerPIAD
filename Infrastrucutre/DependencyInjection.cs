@@ -16,6 +16,7 @@ public static class DependencyInjection
         // Register your infrastructure services here
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ApplicationDbContext>());
+
         return services;
     }
 }

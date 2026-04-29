@@ -8,10 +8,10 @@ using MediatR;
 
 namespace Application.Features.Products.Commands.CreateProduct;
 
-public class CreateProductHandler(IProductRepository repository) : IRequestHandler<CreateProductCommand, Guid> 
+public class CreateProductHandler(IProductRepository repository) : IRequestHandler<CreateProductCommand, int> 
 {
  
-    public async Task<Guid> Handle(CreateProductCommand request, CancellationToken ct)
+    public async Task<int> Handle(CreateProductCommand request, CancellationToken ct)
     {
         // هنا الـ request دي بتاعة إيه؟ 
         // request دي عبارة عن object من نوع CreateProductCommand اللي هو command اللي بيحتوي على البيانات المطلوبة لإنشاء المنتج الجديد زي الاسم والسعر ومعرف الفئة.

@@ -8,6 +8,7 @@
   <Folder Name="/PIAD/Notes/">
     <File Path="Domain/Entities/ProductCategory.cs" />
     <File Path="GenericRepository.cs" />
+    <File Path="Infrastrucutre/Persistence/Configuration/ProductConfiguration.cs" />
     <File Path="Links.txt" />
     <File Path="UserEntity.txt" />
   </Folder>

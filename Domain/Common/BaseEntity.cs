@@ -9,7 +9,7 @@ namespace Domain.Common;
 public abstract class BaseEntity
 {
     // 1. Identity
-    public Guid Id { get; private set; }
+    public int Id { get; private set; }
     // 2. Audit Trail = تتبع الإنشاء
     public DateTime CreatedAt { get; private set; }
     public string CreatedBy { get; private set; }
@@ -22,7 +22,7 @@ public abstract class BaseEntity
 
     protected BaseEntity()
     {
-        Id = Guid.NewGuid();
+        Id = new int();
         CreatedAt = DateTime.UtcNow;
     }
 

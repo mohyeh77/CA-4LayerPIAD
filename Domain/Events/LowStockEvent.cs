@@ -19,7 +19,7 @@ namespace Domain.Events;
  *  }
  * }
  */
-public record LowStockEvent(Guid Id, int stockQuantity) : IDomainEvent
+public record LowStockEvent(int Id, int stockQuantity) : IDomainEvent
 {
     public DateTime OccurredOn => throw new NotImplementedException();
 }

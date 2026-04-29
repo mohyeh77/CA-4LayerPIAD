@@ -64,7 +64,7 @@ public class ProductsController(ISender sender) : ControllerBase
     // 3. جلب منتج معين بواسطة المعرف
     // GET: api/products/{id}
     [HttpGet("{id:guid}")]
-    public async Task<IActionResult> GetById(Guid id, CancellationToken ct)
+    public async Task<IActionResult> GetById(int id, CancellationToken ct)
     {
         var query = new GetProductByIdQuery(id);
         var product = await sender.Send(query, ct);

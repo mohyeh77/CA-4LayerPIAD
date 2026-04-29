@@ -1,10 +1,4 @@
 ﻿using Domain.Aggregates.ProductAggregate;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Infrastrucutre.Persistence.Repositories;
 
@@ -12,7 +6,7 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
 {
     public async Task AddAsync(Product entity, CancellationToken ct = default)
     {// مينفعش نكتب return
-        await context.products.AddAsync(entity, ct)      ;
+        await context.Products.AddAsync(entity, ct)      ;
     }
 
     public void Delete(Product entity)
@@ -26,17 +20,17 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
         //return await context.products.All<Product>().ToListAsync(ct);
     
 
-    public Task<Product?> GetByIdAsync(Guid id, CancellationToken ct = default)
+    public Task<Product?> GetByIdAsync(int id, CancellationToken ct = default)
     {
         throw new NotImplementedException();
     }
 
-    public Task<IEnumerable<Product>> GetProductByProductIdAsync(Guid productId)
+    public Task<IEnumerable<Product>> GetProductByProductIdAsync(int productId)
     {
         throw new NotImplementedException();
     }
 
-    public Task<Product?> GetProductWithCategoryAsync(Guid Productid, int CategoryId)
+    public Task<Product?> GetProductWithCategoryAsync(int Productid, int CategoryId)
     {
         throw new NotImplementedException();
     }
