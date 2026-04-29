@@ -9,12 +9,12 @@ namespace Domain.Events
 {
     public class UserUpgradedToVipEvent: IDomainEvent
     {
-        public UserUpgradedToVipEvent(Guid userId)
+        public UserUpgradedToVipEvent(int userId)
         {
             
         }
 
-        Guid IDomainEvent.Id => throw new NotImplementedException();
+        int IDomainEvent.Id => throw new NotImplementedException();
 
         DateTime IDomainEvent.OccurredOn => throw new NotImplementedException();
     }

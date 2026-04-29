@@ -8,7 +8,7 @@ namespace Domain.Common
 {
     public interface IDomainEvent
     {
-        Guid Id { get; }
+        int Id { get; }
         DateTime OccurredOn { get; }
     }
 }

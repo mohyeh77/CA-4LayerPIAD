@@ -10,6 +10,6 @@ namespace Domain.Aggregates.OrderAggregate;
 public interface IOrderRepository: IRepository<Order>
 {
     // هنا نضع العمليات الخاصة بالطلب فقط والتي لا توجد في الـ Generic
-    Task<IEnumerable<Order>> GetOrderByCustomerIdAsync(Guid customerId);
-    Task<Order?> GetOrderWithItemsAsync(Guid orderId);
+    Task<IEnumerable<Order>> GetOrderByCustomerIdAsync(int customerId);
+    Task<Order?> GetOrderWithItemsAsync(int orderId);
 }

@@ -1,8 +1,8 @@
 ﻿using Domain.Common;
 
-public record OrderCreatedDomainEvent(Guid OrderId) : IDomainEvent
+public record OrderCreatedDomainEvent(int OrderId) : IDomainEvent
 {
     // What should I do Here!
-    public Guid Id => Guid.NewGuid();
+    public int Id => new int();
     public DateTime OccurredOn => DateTime.UtcNow;
 }

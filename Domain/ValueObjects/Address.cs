@@ -9,11 +9,13 @@ namespace Domain.ValueObjects
 {
     public record Address
     {
+        public int Id { get; set; }
         public string Street { get; init; }
         public string City { get; init; }
         public string ZipCode { get; init; }
 
         // Constructor (Validation)
+        public Address() { } // parameterless constructor for EF Core
         public Address(string street, string city, string zipcode)
         {
             // no empty Address
@@ -25,6 +27,9 @@ namespace Domain.ValueObjects
 
             if (string.IsNullOrEmpty(zipcode))
                 throw new GeneralException<Address>("ZipCode is required and can't be Empty");
+            this.Street = street;
+            this.City = city;
+            this.ZipCode = zipcode;
         }
     }
 }

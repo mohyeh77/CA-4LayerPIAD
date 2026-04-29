@@ -1,9 +1,14 @@
 <Solution>
   <Folder Name="/PIAD/">
+    <Project Path="Application/Application.csproj" Id="a3d3db8f-0d33-4ac4-aa18-13978cca5054" />
     <Project Path="Domain/Domain.csproj" />
+    <Project Path="Infrastrucutre/Infrastrucutre.csproj" Id="66ad5a81-7520-4e88-b20c-b577a13d3781" />
+    <Project Path="WebAPI/WebAPI.csproj" Id="89f8ea5c-3251-4e7a-9e5a-92761b465598" />
   </Folder>
   <Folder Name="/PIAD/Notes/">
-    <File Path="GenerticRepository.cs" />
+    <File Path="Domain/Entities/ProductCategory.cs" />
+    <File Path="GenericRepository.cs" />
+    <File Path="Infrastrucutre/Persistence/Configuration/ProductConfiguration.cs" />
     <File Path="Links.txt" />
     <File Path="UserEntity.txt" />
   </Folder>
