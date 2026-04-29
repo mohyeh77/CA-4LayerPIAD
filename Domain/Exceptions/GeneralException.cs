@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.VisualBasic;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
@@ -29,7 +30,7 @@ namespace Domain.Exceptions
     public class GeneralException<T> : Exception where T : class
     {
         public GeneralException(string message)
-            : base($"[{typeof(T).Name} Error]: {message}")
+            : base($"[{typeof(T).Name} Error]: {message}") // here the typeof(t).Name = the Data Type itself and it's name.
         {
         }
 

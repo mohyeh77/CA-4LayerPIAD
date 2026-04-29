@@ -10,8 +10,8 @@ public class GetProductByIdHandler(IProductRepository repository) : IRequestHand
     {
         var product = await repository.GetByIdAsync(request.ProductId, cancellationToken);
         if (product == null)
-            throw new GeneralException<Product>("Product not found");
-
+            throw new GeneralException<Product>("Product not found:");
+        // هو ليه انا برجع على طول الرد بالشكل دهـ 
         return new ProductResponse(
             product.Id,
             product.Name,

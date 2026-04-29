@@ -4,6 +4,11 @@
 GET {{WebAPI_HostAddress}}/api/products
 Accept: Application/json
 
+### 
+GET {{WebAPI_HostAddress}}/api/products/6
+Accept: Application/json
+
+
 ###
 POST {{WebAPI_HostAddress}}/api/products
 {

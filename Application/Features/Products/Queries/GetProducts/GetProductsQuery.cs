@@ -1,5 +1,4 @@
-﻿using Application.Features.Products.Queries.GetProductById;
-using Domain.Aggregates.ProductAggregate;
+﻿using Domain.Aggregates.ProductAggregate;
 using MediatR;
 
 namespace Application.Features.Products.Queries.GetProducts;

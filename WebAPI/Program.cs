@@ -1,5 +1,6 @@
 using Application;
 using Infrastrucutre;
+using Swashbuckle.AspNetCore.SwaggerUI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.Configure<SwaggerUIOptions>(options => 
+    { options.ConfigObject.AdditionalItems["requestIntercepter"] = "function (req) {req.timeout=60000; return req;}"; });
 builder.Services.AddOpenApi();
 // 1. Add the following line to register the custom service : إضافة الطبقات بمعنى اصح حقنها 
 builder.Services.AddApplication();

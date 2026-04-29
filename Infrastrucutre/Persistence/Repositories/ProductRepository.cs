@@ -2,7 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastrucutre.Persistence.Repositories;
-
+// ليه أنا شوفت شكل الواجهة باسماء دوال مختلف عن اللي هنا 
+// وانا هنا بورث من الواجهة بتاعة IProductRepository
 public class ProductRepository(ApplicationDbContext context) : IProductRepository
 {
     public async Task AddAsync(Product entity, CancellationToken ct = default)
@@ -20,24 +21,26 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
     {
         return await context.Products.AsNoTracking().ToListAsync();
     }
-        // how do I return a list of products from the database using Entity Framework Core?
-       //await context.products.LoadAsync(ct);
-        //return await context.products.All<Product>().ToListAsync(ct);
-    
+    // how do I return a list of products from the database using Entity Framework Core?
+    //await context.products.LoadAsync(ct);
+    //return await context.products.All<Product>().ToListAsync(ct);
 
-    public Task<Product?> GetByIdAsync(int id, CancellationToken ct = default)
+    //var result = context.Products.FirstOrDefaultAsync(d => d.Id == id);
+    //    return await result;
+    public async Task<Product?> GetByIdAsync(int id, CancellationToken ct = default)
     {
-        throw new NotImplementedException();
+        // Implement the GetByIdAsync
+        return await context.Products.FirstOrDefaultAsync(p => p.Id == id, ct);
     }
 
     public Task<IEnumerable<Product>> GetProductByProductIdAsync(int productId)
     {
-        throw new NotImplementedException();
+        throw new NotImplementedException("GetProductByProductIdAsync");
     }
 
     public Task<Product?> GetProductWithCategoryAsync(int Productid, int CategoryId)
     {
-        throw new NotImplementedException();
+        throw new NotImplementedException("GetProductWithCategoryAsync");
     }
 
     public void Update(Product entity)
