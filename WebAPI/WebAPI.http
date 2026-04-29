@@ -1,0 +1,19 @@
+@WebAPI_HostAddress = http://localhost:5018
+
+###
+POST {{WebAPI_HostAddress}}/api/products
+{
+  "name": "Egyptian Wabtec Locomotive",
+  "price": 250000.00,
+  "CategoryId": 2
+}
+###
+Send request | Debug
+GET {{WebAPI_HostAddress}}/api/products
+Accept: application/json
+
+### استبدل الـ GUID باللي رجعلك من عملية الـ Create
+GET {{WebAPI_HostAddress}}/api/products/f47ac10b-58cc-4372-a567-0e02b2c3d479
+Accept: application/json
+
+###
