@@ -5,7 +5,7 @@ GET {{WebAPI_HostAddress}}/api/products
 Accept: Application/json
 
 ### 
-GET {{WebAPI_HostAddress}}/api/products/6
+GET {{WebAPI_HostAddress}}/api/products/1003
 Accept: Application/json
 
 
@@ -14,7 +14,7 @@ Accept: Application/json
 POST {{WebAPI_HostAddress}}/api/products
 Content-Type: application/json
 {
-  "name": "Henshel",
+  "name": "Henshel06",
   "description": "ENR Locomotic",
   "price": 30002.55,
   "CategoryId": 1,
