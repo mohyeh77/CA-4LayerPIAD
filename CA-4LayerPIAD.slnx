@@ -6,6 +6,7 @@
     <Project Path="WebAPI/WebAPI.csproj" Id="89f8ea5c-3251-4e7a-9e5a-92761b465598" />
   </Folder>
   <Folder Name="/PIAD/Notes/">
+    <File Path="Application/Features/Products/Commands/CreateProduct/CreateProductHandler.cs" />
     <File Path="Domain/Entities/ProductCategory.cs" />
     <File Path="GenericRepository.cs" />
     <File Path="Infrastrucutre/Persistence/Configuration/ProductConfiguration.cs" />

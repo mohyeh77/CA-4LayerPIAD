@@ -8,7 +8,13 @@ public class ProductRepository(ApplicationDbContext context) : IProductRepositor
 {
     public async Task AddAsync(Product entity, CancellationToken ct = default)
     {// مينفعش نكتب return
-        await context.Products.AddAsync(entity, ct)      ;
+        var map = new Product(entity.Name, entity.Price,entity.CategoryId) ;
+        await context.Products.AddAsync(map, ct);
+        context.SaveChanges();
+        foreach (var product in context.Products)
+        {
+            Console.WriteLine($"{product.Id}-{product.Name}-{product.Description}");
+        }
     }
 
     public void Delete(Product entity)

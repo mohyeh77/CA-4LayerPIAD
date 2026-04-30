@@ -39,4 +39,8 @@ public abstract class BaseEntity
     {
         _domainEvents.Add(domainEvent);
     }
+
+    public void SetCreatedAt(DateTime utcNow) => CreatedAt = DateOnly.FromDateTime(utcNow);
+    public void SetLastModifiedAt(DateTime utcNow) => LastModifiedAt = utcNow;
+
 }

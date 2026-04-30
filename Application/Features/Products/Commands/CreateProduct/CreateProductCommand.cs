@@ -1,4 +1,5 @@
-﻿using Domain.Aggregates.ProductAggregate;
+﻿using Application.Abstractions;
+using Domain.Aggregates.ProductAggregate;
 using MediatR;
 
 namespace Application.Features.Products.Commands.CreateProduct;
@@ -14,15 +15,22 @@ public record CreateProductCommand(
 public class CreateProductCommandHandler: IRequestHandler<CreateProductCommand, int>
 {
     private readonly IProductRepository _productRepository;
-    public CreateProductCommandHandler(IProductRepository productRepository)
+    private readonly IAppDbContext _appDbContext;
+
+    public CreateProductCommandHandler(IProductRepository productRepository, IAppDbContext _context)
     {
         _productRepository = productRepository;
+        _appDbContext = _context;
     }
     public async Task<int> Handle(CreateProductCommand request, CancellationToken ct)
     {
         // is the parameter order important in this step
         var product = new Product(request.Name,  request.Description, request.Price, request.CategoryId, request.stockQuantity);
         await _productRepository.AddAsync(product, ct);
+        // check if _appDbContext not null
+        if(_appDbContext is not null)
+            await _appDbContext.SaveChangesAsync(ct); // خلاص اشتغلت بص مش بيحفظ على الداتا بيز
+       
         return product.Id;
     }
 }
