@@ -5,15 +5,20 @@ GET {{WebAPI_HostAddress}}/api/products
 Accept: Application/json
 
 ### 
-GET {{WebAPI_HostAddress}}/api/products/6
+GET {{WebAPI_HostAddress}}/api/products/1
 Accept: Application/json
 
 
 ###
+### Product(request.Name,  request.Description, request.Price, request.CategoryId, request.stockQuantity)
 POST {{WebAPI_HostAddress}}/api/products
+Content-Type: application/json
+
 {
-  "name": "Egyptian Wabtec Locomotive",
+  "name": "Wabtec Locomotive",
+  "description": "ENR Locomotic",
   "price": 250000.00,
-  "CategoryId": 2
+  "CategoryId": 2,
+  "stockQuantity": 180
 }
 ###

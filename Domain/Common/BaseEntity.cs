@@ -22,8 +22,11 @@ public abstract class BaseEntity
 
     protected BaseEntity()
     {
-        Id = new int();
+        //Id = new int();
         CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow); // عملية تحويل من تاريخ ووقت إلى تاريخ فقط
+        CreatedBy = "User.Id";
+        this.LastModifiedAt = DateTime.UtcNow;
+        this.LastModifiedBy = "My System";
     }
 
     // methods for Events Managements 

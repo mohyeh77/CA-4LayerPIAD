@@ -29,4 +29,17 @@ public class ApplicationDbContext : DbContext, IUnitOfWork, IAppDbContext
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
     }
+    public override async Task<int> SaveChangesAsync(CancellationToken ct)
+    { 
+        foreach (var entry in ChangeTracker.Entries<Product>())
+        {
+            if(entry.State == EntityState.Added)
+            {
+                // السطر دهـ لو هقدر أوصل للحقول الأساسية
+                // reflection - casting 
+                entry.Property("CreatedAt").CurrentValue = DateOnly.FromDateTime(DateTime.Now);
+            }
+        }
+        return await base.SaveChangesAsync(ct);
+    }
 }
